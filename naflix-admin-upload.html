@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a12">
+<meta name="description" content="NAFLIX — a free, ad-free cinema discovery catalogue.">
+<title>NAFLIX — Free Cinema</title>
+<style>
+:root{color-scheme:dark;--bg:#080912;--ink:#f5f5ff;--muted:#a8abc2;--line:rgba(255,255,255,.13);--glass:rgba(255,255,255,.075);--accent:#b6c6ff;--violet:#c5a6ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#25204b 0,transparent 38%),radial-gradient(ellipse at 90% 42%,#16294a 0,transparent 34%),var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.topbar{position:sticky;top:0;z-index:20;padding:15px clamp(16px,4vw,54px);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);background:rgba(8,9,18,.68);border-bottom:1px solid var(--line)}
+.head{max-width:1250px;margin:auto;display:flex;align-items:center;gap:22px}.brand{font-weight:900;letter-spacing:.18em;font-size:24px;line-height:1}.brand small{display:block;font-size:9px;letter-spacing:.42em;color:#c2c7e2;margin-top:7px}.nav{display:flex;gap:7px;margin-left:auto}.nav button,.glass-btn,.chip{border:1px solid transparent;background:transparent;border-radius:999px;padding:10px 16px;color:#c6c8d8;transition:.25s}.nav button.active,.nav button:hover,.glass-btn:hover,.chip.active{background:rgba(255,255,255,.1);border-color:var(--line);color:white;box-shadow:inset 0 1px rgba(255,255,255,.12)}
+.glass-btn{border-color:var(--line);background:var(--glass)}.menu{display:none}.admin-btn{margin-left:8px}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.admin-form label{display:grid;gap:6px;color:#cbd0e7;font-size:13px}.admin-form input,.admin-form select,.admin-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#090d1c;color:white;outline:none}.admin-form textarea{min-height:82px;resize:vertical}.admin-form .wide{grid-column:1/-1}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.admin-status{margin-top:12px;color:#c5d0ff;font-size:13px}.admin-list{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}.admin-list button{margin:4px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:#ffffff0c}.admin-hidden{display:none!important}.wrap{max-width:1250px;margin:auto;padding:34px clamp(16px,4vw,54px) 70px}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(220,225,255,.2);border-radius:34px;padding:clamp(28px,6vw,68px);background:linear-gradient(120deg,rgba(145,167,255,.19),rgba(185,132,255,.14) 55%,rgba(255,255,255,.055));box-shadow:0 25px 90px #0007,inset 0 1px rgba(255,255,255,.22);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.hero:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff24;border-radius:50%;right:-90px;top:-230px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff05}.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:11px;font-weight:800;color:#c7d0ff}.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.02;letter-spacing:-.045em;max-width:720px;margin:20px 0}.hero p{color:#c5c8dc;max-width:650px;font-size:clamp(16px,2vw,20px)}.primary{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:14px 22px;border:0;border-radius:16px;color:#11152a;font-weight:800;background:linear-gradient(120deg,#b8d0ff,#d1aaff);box-shadow:0 10px 35px #9e9cff38}.promise{display:inline-block;margin-left:12px;padding:10px 15px;border:1px solid var(--line);border-radius:99px;color:#d6d8e8;background:#ffffff0b;font-size:13px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:48px 0 18px}.section-head h2{margin:0;font-size:27px;letter-spacing:-.03em}.muted{color:var(--muted);font-size:13px}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0}.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:17px;background:rgba(7,9,18,.52);box-shadow:inset 0 1px #ffffff0b}.search input{width:100%;outline:0;border:0;background:transparent;color:white}.chips{display:flex;gap:8px;overflow:auto;padding:3px 0 10px;scrollbar-width:none}.chip{white-space:nowrap;border-color:var(--line);background:#ffffff08}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.card{min-width:0;position:relative;border:1px solid var(--line);border-radius:21px;overflow:hidden;background:linear-gradient(145deg,#ffffff13,#ffffff04);box-shadow:0 12px 32px #0003;transition:transform .25s,border-color .25s;cursor:pointer}.card:hover{transform:translateY(-5px);border-color:#c3caff77}.poster{height:230px;display:flex;align-items:end;padding:16px;position:relative;overflow:hidden;background:var(--poster,linear-gradient(135deg,#26345b,#8d6ab5))}.poster:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff55;border-radius:50%;top:-75px;right:-45px;box-shadow:0 0 0 25px #ffffff0c,0 0 0 55px #ffffff08}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080912d9,transparent 75%)}.poster strong{position:relative;z-index:1;font-size:22px;line-height:1.05;text-shadow:0 2px 15px #000}.meta{padding:13px}.meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta small{color:var(--muted)}.save{position:absolute;z-index:3;right:9px;top:9px;width:36px;height:36px;border:1px solid #ffffff45;border-radius:50%;background:#090b19a8;backdrop-filter:blur(12px)}.save.saved{color:#ffb9d4;background:#59243eaa}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:20px;grid-column:1/-1}
+.modal-back{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:#000a;backdrop-filter:blur(12px)}.modal-back.show{display:flex}.modal{width:min(680px,100%);border:1px solid #ffffff2b;border-radius:27px;padding:26px;background:linear-gradient(145deg,#22243aee,#101321f5);box-shadow:0 30px 100px #0009}.modal-top{display:flex;justify-content:space-between;gap:12px}.modal h2{font-size:32px;margin:12px 0 5px}.modal p{color:#c1c4d7}.modal .close{border:1px solid var(--line);background:#ffffff10;border-radius:50%;width:40px;height:40px}.foot{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:#858aa5;font-size:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:210px}}
+@media(max-width:600px){.topbar{padding:13px 16px}.head{gap:8px}.brand{font-size:20px}.nav{gap:1px}.nav button{padding:8px 10px;font-size:13px}.nav button:nth-child(3){display:none}.menu{display:inline-flex}.admin-btn{padding:8px 11px;font-size:13px}.wrap{padding-top:22px}.hero{border-radius:27px}.hero h1{font-size:43px}.promise{margin:12px 0 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.poster{height:190px}.meta{padding:10px}.section-head{margin-top:36px}.foot{display:block}.foot span{display:block;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar"><div class="head">
+ <div class="brand">NAFLIX<small>FREE CINEMA</small></div>
+ <nav class="nav" aria-label="Main navigation">
+  <button class="active" data-tab="All">Home</button><button data-tab="Movie">Movies</button><button data-tab="Series">Series</button><button data-tab="Anime">Anime</button>
+ </nav>
+ <button class="glass-btn menu" id="savedJump">♡ Saved</button><button class="glass-btn admin-btn" id="adminOpen">Admin</button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="eyebrow">A calmer way to discover cinema</div>
+ <h1>Stories deserve<br>the spotlight.</h1>
+ <p>Explore a clean, ad-free catalogue. Discover films, series and anime in a cinematic glass interface. Watch links are provided only for content you own or are authorized to share.</p>
+ <button class="primary" id="explore">Explore catalogue ↗</button><span class="promise">No ads · No premium locks</span>
+</section>
+<div class="section-head"><div><h2 id="catalogTitle">Explore catalogue</h2><div class="muted" id="count">Browse titles</div></div><button class="glass-btn" id="savedToggle">♡ Watchlist</button></div>
+<div class="tools"><label class="search">⌕ <input id="search" type="search" placeholder="Search titles, genres..." aria-label="Search catalogue"></label></div>
+<div class="chips" id="genres">
+ <button class="chip active" data-genre="All">All genres</button><button class="chip" data-genre="Action">Action</button><button class="chip" data-genre="Adventure">Adventure</button><button class="chip" data-genre="Drama">Drama</button><button class="chip" data-genre="Sci-Fi">Sci-Fi</button><button class="chip" data-genre="Fantasy">Fantasy</button><button class="chip" data-genre="Mystery">Mystery</button>
+</div>
+<section class="grid" id="grid" aria-live="polite"></section>
+<footer class="foot"><b>NAFLIX · FREE CINEMA</b><span>Discovery catalogue · No advertisements · No paid tiers</span></footer>
+</main>
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal">
+ <div class="modal-top"><div class="eyebrow">Title details</div><button class="close" id="closeModal" aria-label="Close">✕</button></div>
+ <h2 id="modalTitle"></h2><div class="muted" id="modalMeta"></div><p id="modalDesc"></p>
+ <div class="tools"><button class="glass-btn" id="modalSave">♡ Add to watchlist</button><a class="glass-btn" id="watchLink" href="#" target="_blank" rel="noopener" hidden>Open authorized watch link ↗</a></div>
+ <small class="muted">Only add a watch link when you own the content or have permission to share it.</small>
+</div></div>
+
+<div class="modal-back" id="adminBack" role="dialog" aria-modal="true" aria-labelledby="adminTitle"><div class="modal">
+ <div class="modal-top"><div class="eyebrow">Private dashboard</div><button class="close" id="adminClose" aria-label="Close">✕</button></div>
+ <h2 id="adminTitle">NAFLIX Admin</h2>
+ <p>Sign in with your private admin account to add catalogue entries.</p>
+ <div id="adminLogin">
+  <div class="admin-form">
+   <label class="wide">Admin email<input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></label>
+   <label class="wide">Password<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></label>
+  </div>
+  <div class="admin-actions"><button class="primary" id="adminSignIn">Sign in</button></div>
+ </div>
+ <div id="adminPanel" class="admin-hidden">
+  <div class="muted">Signed in. Add a movie, series or anime below.</div>
+  <form id="uploadForm" class="admin-form">
+   <label class="wide">Title<input name="title" required maxlength="120" placeholder="Movie / series name"></label>
+   <label>Type<select name="type"><option>Movie</option><option>Series</option><option>Anime</option></select></label>
+   <label>Year<input name="year" type="number" min="1900" max="2100" required></label>
+   <label>Genre<input name="genre" required placeholder="Action, Drama..."></label>
+   <label>Rating<input name="rating" placeholder="8.5"></label>
+   <label class="wide">Poster image<input name="poster" type="file" accept="image/*" required></label>
+   <label class="wide">Description<textarea name="description" placeholder="Short description"></textarea></label>
+   <label class="wide">Authorized watch page URL (optional)<input name="watch_url" type="url" placeholder="https://..."></label>
+   <div class="wide admin-actions"><button class="primary" type="submit" id="uploadSubmit">Upload title</button><button class="glass-btn" type="button" id="adminSignOut">Sign out</button></div>
+  </form>
+  <div id="adminStatus" class="admin-status" aria-live="polite"></div>
+ </div>
+ <div id="adminSetupNote" class="muted admin-status">Supabase settings must be added in this file before admin upload can work.</div>
+</div></div>
+
+<script>
+const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const supabaseReady=window.supabase && !SUPABASE_URL.startsWith("YOUR_") && !SUPABASE_ANON_KEY.startsWith("YOUR_");
+const db=supabaseReady?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const titles=[
+ {id:1,title:"The Last Horizon",type:"Movie",year:2025,genre:"Sci-Fi",rating:"8.2",desc:"A small crew follows a mysterious signal beyond the edge of known space.",poster:"linear-gradient(145deg,#152c55,#8e78b8)"},
+ {id:2,title:"Echoes of Winter",type:"Series",year:2024,genre:"Mystery",rating:"8.5",desc:"A quiet mountain town begins to reveal the secrets hidden beneath its snow.",poster:"linear-gradient(145deg,#193b4b,#697eae)"},
+ {id:3,title:"Skybound Legends",type:"Anime",year:2025,genre:"Adventure",rating:"8.7",desc:"Young explorers cross floating worlds in search of a forgotten home.",poster:"linear-gradient(145deg,#245b78,#b477a9)"},
+ {id:4,title:"Midnight Protocol",type:"Movie",year:2023,genre:"Action",rating:"7.9",desc:"A determined investigator races to uncover a city-wide mystery.",poster:"linear-gradient(145deg,#252449,#a24e68)"},
+ {id:5,title:"Beyond the Veil",type:"Anime",year:2024,genre:"Fantasy",rating:"8.4",desc:"An ancient library holds a doorway to worlds shaped by imagination.",poster:"linear-gradient(145deg,#3b285f,#6b9db1)"}
+];
+let tab="All",genre="All",showSaved=false,current=null;
+const $=s=>document.querySelector(s), savedKey="naflix_v4_watchlist";
+const getSaved=()=>{try{return JSON.parse(localStorage.getItem(savedKey)||"[]")}catch{return[]}};
+const setSaved=a=>localStorage.setItem(savedKey,JSON.stringify(a));
+function render(){
+ const q=$("#search").value.trim().toLowerCase(), saved=getSaved();
+ const list=titles.filter(t=>(tab==="All"||t.type===tab)&&(genre==="All"||t.genre===genre)&&(!showSaved||saved.includes(t.id))&&(!q||(t.title+" "+t.genre+" "+t.type).toLowerCase().includes(q)));
+ $("#grid").innerHTML=list.length?list.map(t=>`<article class="card" data-id="${t.id}" tabindex="0" aria-label="View ${t.title}"><button class="save ${saved.includes(t.id)?"saved":""}" data-save="${t.id}" aria-label="Toggle watchlist">${saved.includes(t.id)?"♥":"♡"}</button><div class="poster" style="--poster:${t.poster}"><strong>${t.title}</strong></div><div class="meta"><b>${t.title}</b><small>${t.year} · ${t.type} · ${t.genre} · ★ ${t.rating}</small></div></article>`).join(""):`<div class="empty">No titles found. Try another search or filter.</div>`;
+ $("#count").textContent=`${list.length} ${list.length===1?"title":"titles"}${showSaved?" in your watchlist":""}`;
+ $("#catalogTitle").textContent=showSaved?"Your watchlist":tab==="All"?"Explore catalogue":tab+" catalogue";
+}
+function toggleSave(id){let a=getSaved();a=a.includes(id)?a.filter(x=>x!==id):[...a,id];setSaved(a);render();if(current===id)$("#modalSave").textContent=a.includes(id)?"♥ Saved to watchlist":"♡ Add to watchlist"}
+function openDetails(id){const t=titles.find(x=>x.id===id);if(!t)return;current=id;$("#modalTitle").textContent=t.title;$("#modalMeta").textContent=`${t.year} · ${t.type} · ${t.genre} · ★ ${t.rating}`;$("#modalDesc").textContent=t.desc;$("#modalSave").textContent=getSaved().includes(id)?"♥ Saved to watchlist":"♡ Add to watchlist";if(t.watch_url){$("#watchLink").href=t.watch_url;$("#watchLink").hidden=false}else{$("#watchLink").hidden=true}$("#modalBack").classList.add("show")}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;showSaved=false;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));render()}));
+document.querySelectorAll("[data-genre]").forEach(b=>b.addEventListener("click",()=>{genre=b.dataset.genre;document.querySelectorAll("[data-genre]").forEach(x=>x.classList.toggle("active",x===b));render()}));
+$("#search").addEventListener("input",render);
+$("#grid").addEventListener("click",e=>{const s=e.target.closest("[data-save]");if(s){e.stopPropagation();toggleSave(Number(s.dataset.save));return}const c=e.target.closest("[data-id]");if(c)openDetails(Number(c.dataset.id))});
+$("#grid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-id]"))openDetails(Number(e.target.dataset.id))});
+$("#savedToggle").addEventListener("click",()=>{showSaved=!showSaved;tab="All";document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="All"));render()});
+$("#savedJump").addEventListener("click",()=>{$("#savedToggle").click();document.querySelector("#catalogTitle").scrollIntoView({behavior:"smooth"})});
+$("#explore").addEventListener("click",()=>document.querySelector("#catalogTitle").scrollIntoView({behavior:"smooth"}));
+$("#closeModal").addEventListener("click",()=>$("#modalBack").classList.remove("show"));
+$("#modalBack").addEventListener("click",e=>{if(e.target===$("#modalBack"))$("#modalBack").classList.remove("show")});
+$("#modalSave").addEventListener("click",()=>{if(current!==null)toggleSave(current)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#modalBack").classList.remove("show")});
+
+let adminUser=null;
+const adminBack=$("#adminBack");
+$("#adminOpen").addEventListener("click",()=>{adminBack.classList.add("show");$("#adminSetupNote").classList.toggle("admin-hidden",!!db)});
+$("#adminClose").addEventListener("click",()=>adminBack.classList.remove("show"));
+adminBack.addEventListener("click",e=>{if(e.target===adminBack)adminBack.classList.remove("show")});
+function adminMessage(message){$("#adminStatus").textContent=message}
+$("#adminSignIn").addEventListener("click",async()=>{
+ if(!db){adminMessage("Setup needed: add your Supabase Project URL and public anon/publishable key in this file.");return}
+ const email=$("#adminEmail").value.trim(),password=$("#adminPassword").value;
+ if(!email||!password){adminMessage("Enter your admin email and password.");return}
+ $("#adminSignIn").disabled=true;adminMessage("Signing in...");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ $("#adminSignIn").disabled=false;
+ if(error){adminMessage(error.message);return}
+ const {data:allowed,error:checkError}=await db.from("admin_users").select("user_id").eq("user_id",data.user.id).maybeSingle();
+ if(checkError||!allowed){await db.auth.signOut();adminMessage("This account is not authorized as a NAFLIX admin.");return}
+ adminUser=data.user;$("#adminLogin").classList.add("admin-hidden");$("#adminPanel").classList.remove("admin-hidden");$("#adminSetupNote").classList.add("admin-hidden");adminMessage("Ready to upload.");
+});
+$("#adminSignOut").addEventListener("click",async()=>{if(db)await db.auth.signOut();adminUser=null;$("#adminPanel").classList.add("admin-hidden");$("#adminLogin").classList.remove("admin-hidden");adminMessage("Signed out.")});
+$("#uploadForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!db||!adminUser){adminMessage("Please sign in with an authorized admin account.");return}
+ const f=e.currentTarget,fd=new FormData(f),file=fd.get("poster");
+ if(!(file instanceof File)||!file.size){adminMessage("Choose a poster image first.");return}
+ const safeName=file.name.toLowerCase().replace(/[^a-z0-9._-]+/g,"-");
+ const path=`${Date.now()}-${safeName}`;
+ $("#uploadSubmit").disabled=true;adminMessage("Uploading poster...");
+ const {error:storageError}=await db.storage.from("posters").upload(path,file,{upsert:false,contentType:file.type});
+ if(storageError){$("#uploadSubmit").disabled=false;adminMessage("Poster upload failed: "+storageError.message);return}
+ const {data:urlData}=db.storage.from("posters").getPublicUrl(path);
+ const row={title:String(fd.get("title")).trim(),type:String(fd.get("type")),year:Number(fd.get("year")),genre:String(fd.get("genre")).trim(),rating:String(fd.get("rating")||""),description:String(fd.get("description")||""),poster_url:urlData.publicUrl,watch_url:String(fd.get("watch_url")||"")};
+ const {error:insertError}=await db.from("titles").insert(row);
+ $("#uploadSubmit").disabled=false;
+ if(insertError){adminMessage("Database save failed: "+insertError.message);return}
+ adminMessage("Uploaded successfully! Refreshing catalogue...");
+ f.reset();await loadRemoteTitles();adminMessage("Uploaded successfully. The catalogue is updated.");
+});
+async function loadRemoteTitles(){
+ if(!db)return;
+ const {data,error}=await db.from("titles").select("*").order("created_at",{ascending:false});
+ if(error){console.warn("NAFLIX database:",error.message);return}
+ if(data&&data.length){
+  titles.splice(0,titles.length,...data.map(r=>({id:r.id,title:r.title,type:r.type,year:r.year,genre:r.genre,rating:r.rating||"",desc:r.description||"",poster:r.poster_url?`url("${r.poster_url}")`:"linear-gradient(145deg,#26345b,#8d6ab5)",watch_url:r.watch_url||""})));
+  render();
+ }
+}
+
+loadRemoteTitles();
+render();
+</script>
+</body></html>
