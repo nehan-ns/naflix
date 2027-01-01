@@ -1,123 +1,88 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080912">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a12">
+<meta name="description" content="NAFLIX — a free, ad-free cinema discovery catalogue.">
 <title>NAFLIX — Free Cinema</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:dark;--bg:#080912;--ink:#f5f5ff;--muted:#a8abc2;--line:#ffffff20;--glass:#ffffff0c;--accent:#b8c8ff;--violet:#c7a8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 5%,#28204d 0,transparent 38%),radial-gradient(ellipse at 90% 42%,#16294a 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.top{position:sticky;top:0;z-index:5;padding:14px 5%;background:#080912bd;backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}.head{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px}.brand{font-weight:900;letter-spacing:.2em;font-size:23px}.brand small{display:block;font-size:9px;letter-spacing:.4em;color:#bdc7ed}.nav{margin-left:auto;display:flex;gap:7px}.btn,.nav button{border:1px solid var(--line);border-radius:14px;background:#ffffff0b;padding:10px 15px;color:#dfe2f7}.nav button.active,.btn:hover{background:#ffffff19;border-color:#ffffff40}.wrap{max-width:1200px;margin:auto;padding:28px 5% 70px}.hero{padding:clamp(25px,6vw,65px);border:1px solid #ffffff30;border-radius:32px;background:linear-gradient(120deg,#9baeff2b,#c18cff20,#ffffff08);backdrop-filter:blur(25px);box-shadow:0 25px 80px #0007}.eyebrow{font-size:11px;letter-spacing:.25em;color:#c7d0ff;font-weight:800}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;max-width:700px;margin:17px 0}.hero p{max-width:650px;color:#c6c9dc}.section{display:flex;justify-content:space-between;align-items:end;margin:42px 0 15px}.section h2{margin:0;font-size:27px}.muted{color:var(--muted);font-size:13px}.search{width:100%;padding:14px 17px;border:1px solid var(--line);border-radius:16px;background:#08091299;color:white;margin:15px 0}.chips{display:flex;gap:8px;overflow:auto;margin:12px 0}.chip{white-space:nowrap;border:1px solid var(--line);background:#ffffff09;border-radius:99px;padding:9px 15px}.chip.active{background:#b7c8ff2a;border-color:#b7c8ff77}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.card{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#ffffff0a;cursor:pointer}.poster{height:230px;position:relative;background:linear-gradient(145deg,#28365c,#876cae);overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster .fallback{position:absolute;inset:auto 12px 12px;font-size:21px;font-weight:800;text-shadow:0 2px 14px #000}.meta{padding:12px}.meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta small{color:var(--muted)}.empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);grid-column:1/-1}.admin{margin-top:45px;padding:22px;border:1px solid #ffffff2a;border-radius:25px;background:#ffffff09;backdrop-filter:blur(22px)}.admin h2{margin:0 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#c8cbe0}.field input,.field textarea,.field select{width:100%;padding:12px;border-radius:13px;border:1px solid var(--line);background:#090b18;color:white;outline:none}.field textarea{min-height:85px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.primary{background:linear-gradient(120deg,#b8d0ff,#d1aaff);color:#101329;border:0;border-radius:14px;padding:12px 18px;font-weight:800}.danger{border-color:#ff9d9d55;color:#ffc1c1}.status{margin-top:12px;color:#c9d4ff;font-size:13px;white-space:pre-wrap}.adminlist{display:grid;gap:8px;margin-top:18px}.adminrow{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid var(--line);border-radius:13px}.adminrow img{width:42px;height:55px;object-fit:cover;border-radius:7px}.adminrow .grow{flex:1;min-width:0}.adminrow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.foot{margin-top:55px;padding-top:20px;border-top:1px solid var(--line);color:#858aa5;font-size:12px}.hidden{display:none!important}.hint{font-size:12px;color:#aeb4d1;margin:8px 0}.modalback{position:fixed;inset:0;z-index:10;background:#000b;display:none;align-items:center;justify-content:center;padding:15px}.modalback.show{display:flex}.modal{width:min(560px,100%);padding:22px;border:1px solid #ffffff35;border-radius:24px;background:#17192cf5}.modal img{width:100%;max-height:300px;object-fit:contain;border-radius:13px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:205px}}@media(max-width:560px){.head{flex-wrap:wrap}.nav{margin-left:0;width:100%;order:2}.nav button{flex:1;padding:8px 5px;font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.poster{height:185px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{border-radius:25px}.wrap{padding-left:16px;padding-right:16px}.top{padding:12px 16px}}
+:root{color-scheme:dark;--bg:#080912;--ink:#f5f5ff;--muted:#a8abc2;--line:rgba(255,255,255,.13);--glass:rgba(255,255,255,.075);--accent:#b6c6ff;--violet:#c5a6ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#25204b 0,transparent 38%),radial-gradient(ellipse at 90% 42%,#16294a 0,transparent 34%),var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.topbar{position:sticky;top:0;z-index:20;padding:15px clamp(16px,4vw,54px);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);background:rgba(8,9,18,.68);border-bottom:1px solid var(--line)}
+.head{max-width:1250px;margin:auto;display:flex;align-items:center;gap:22px}.brand{font-weight:900;letter-spacing:.18em;font-size:24px;line-height:1}.brand small{display:block;font-size:9px;letter-spacing:.42em;color:#c2c7e2;margin-top:7px}.nav{display:flex;gap:7px;margin-left:auto}.nav button,.glass-btn,.chip{border:1px solid transparent;background:transparent;border-radius:999px;padding:10px 16px;color:#c6c8d8;transition:.25s}.nav button.active,.nav button:hover,.glass-btn:hover,.chip.active{background:rgba(255,255,255,.1);border-color:var(--line);color:white;box-shadow:inset 0 1px rgba(255,255,255,.12)}
+.glass-btn{border-color:var(--line);background:var(--glass)}.menu{display:none}.wrap{max-width:1250px;margin:auto;padding:34px clamp(16px,4vw,54px) 70px}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(220,225,255,.2);border-radius:34px;padding:clamp(28px,6vw,68px);background:linear-gradient(120deg,rgba(145,167,255,.19),rgba(185,132,255,.14) 55%,rgba(255,255,255,.055));box-shadow:0 25px 90px #0007,inset 0 1px rgba(255,255,255,.22);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.hero:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff24;border-radius:50%;right:-90px;top:-230px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff05}.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:11px;font-weight:800;color:#c7d0ff}.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.02;letter-spacing:-.045em;max-width:720px;margin:20px 0}.hero p{color:#c5c8dc;max-width:650px;font-size:clamp(16px,2vw,20px)}.primary{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:14px 22px;border:0;border-radius:16px;color:#11152a;font-weight:800;background:linear-gradient(120deg,#b8d0ff,#d1aaff);box-shadow:0 10px 35px #9e9cff38}.promise{display:inline-block;margin-left:12px;padding:10px 15px;border:1px solid var(--line);border-radius:99px;color:#d6d8e8;background:#ffffff0b;font-size:13px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:48px 0 18px}.section-head h2{margin:0;font-size:27px;letter-spacing:-.03em}.muted{color:var(--muted);font-size:13px}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0}.search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;padding:13px 16px;border:1px solid var(--line);border-radius:17px;background:rgba(7,9,18,.52);box-shadow:inset 0 1px #ffffff0b}.search input{width:100%;outline:0;border:0;background:transparent;color:white}.chips{display:flex;gap:8px;overflow:auto;padding:3px 0 10px;scrollbar-width:none}.chip{white-space:nowrap;border-color:var(--line);background:#ffffff08}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}.card{min-width:0;position:relative;border:1px solid var(--line);border-radius:21px;overflow:hidden;background:linear-gradient(145deg,#ffffff13,#ffffff04);box-shadow:0 12px 32px #0003;transition:transform .25s,border-color .25s;cursor:pointer}.card:hover{transform:translateY(-5px);border-color:#c3caff77}.poster{height:230px;display:flex;align-items:end;padding:16px;position:relative;overflow:hidden;background:var(--poster,linear-gradient(135deg,#26345b,#8d6ab5))}.poster:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff55;border-radius:50%;top:-75px;right:-45px;box-shadow:0 0 0 25px #ffffff0c,0 0 0 55px #ffffff08}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080912d9,transparent 75%)}.poster strong{position:relative;z-index:1;font-size:22px;line-height:1.05;text-shadow:0 2px 15px #000}.meta{padding:13px}.meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta small{color:var(--muted)}.save{position:absolute;z-index:3;right:9px;top:9px;width:36px;height:36px;border:1px solid #ffffff45;border-radius:50%;background:#090b19a8;backdrop-filter:blur(12px)}.save.saved{color:#ffb9d4;background:#59243eaa}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:20px;grid-column:1/-1}
+.modal-back{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:#000a;backdrop-filter:blur(12px)}.modal-back.show{display:flex}.modal{width:min(680px,100%);border:1px solid #ffffff2b;border-radius:27px;padding:26px;background:linear-gradient(145deg,#22243aee,#101321f5);box-shadow:0 30px 100px #0009}.modal-top{display:flex;justify-content:space-between;gap:12px}.modal h2{font-size:32px;margin:12px 0 5px}.modal p{color:#c1c4d7}.modal .close{border:1px solid var(--line);background:#ffffff10;border-radius:50%;width:40px;height:40px}.foot{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:#858aa5;font-size:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:210px}}
+@media(max-width:600px){.topbar{padding:13px 16px}.head{gap:8px}.brand{font-size:20px}.nav{gap:1px}.nav button{padding:8px 10px;font-size:13px}.nav button:nth-child(3){display:none}.menu{display:inline-flex}.wrap{padding-top:22px}.hero{border-radius:27px}.hero h1{font-size:43px}.promise{margin:12px 0 0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.poster{height:190px}.meta{padding:10px}.section-head{margin-top:36px}.foot{display:block}.foot span{display:block;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><div class="head"><div class="brand">NAFLIX<small>FREE CINEMA</small></div><nav class="nav"><button class="active" data-type="All">Home</button><button data-type="Movie">Movies</button><button data-type="Series">Series</button><button data-type="Anime">Anime</button></nav><button class="btn" id="adminJump">Admin</button></div></header>
+<header class="topbar"><div class="head">
+ <div class="brand">NAFLIX<small>FREE CINEMA</small></div>
+ <nav class="nav" aria-label="Main navigation">
+  <button class="active" data-tab="All">Home</button><button data-tab="Movie">Movies</button><button data-tab="Series">Series</button><button data-tab="Anime">Anime</button>
+ </nav>
+ <button class="glass-btn menu" id="savedJump">♡ Saved</button>
+</div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">A CALMER WAY TO DISCOVER CINEMA</div><h1>Stories deserve<br>the spotlight.</h1><p>Explore a clean, ad-free catalogue. NAFLIX is a discovery platform; watch links are added only for content you own or are authorized to share.</p><button class="primary" onclick="document.querySelector('#catalogue').scrollIntoView({behavior:'smooth'})">Explore catalogue ↗</button> <span class="btn">No ads · No premium locks</span></section>
-<div class="section" id="catalogue"><div><h2 id="catalogTitle">Explore catalogue</h2><div class="muted" id="count">Loading titles…</div></div></div>
-<input class="search" id="search" placeholder="⌕  Search titles, genres…" aria-label="Search titles">
-<div class="chips" id="genres"><button class="chip active" data-genre="All">All genres</button><button class="chip" data-genre="Action">Action</button><button class="chip" data-genre="Adventure">Adventure</button><button class="chip" data-genre="Drama">Drama</button><button class="chip" data-genre="Sci-Fi">Sci-Fi</button><button class="chip" data-genre="Fantasy">Fantasy</button><button class="chip" data-genre="Mystery">Mystery</button></div>
-<section class="grid" id="grid"><div class="empty">Connect the free database to load the shared catalogue.</div></section>
-<section class="admin" id="admin">
- <div class="eyebrow">PRIVATE CONTROL ROOM</div><h2>NAFLIX Admin Dashboard</h2><p class="muted">Sign in with your admin account to add, edit or remove catalogue entries. Changes sync for every visitor.</p>
- <div id="loginBox"><div class="formgrid"><div class="field"><label>Admin email</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password"></div></div><div class="actions"><button class="primary" id="login">Sign in</button></div></div>
- <div id="editor" class="hidden">
-  <div class="actions"><span class="muted" id="signedAs"></span><button class="btn" id="logout">Sign out</button></div>
-  <h3 id="formTitle">Add a title</h3>
-  <form id="movieForm">
-   <input type="hidden" id="movieId">
-   <div class="formgrid">
-    <div class="field"><label>Title *</label><input id="title" required maxlength="120" placeholder="Movie or series name"></div>
-    <div class="field"><label>Category *</label><select id="type"><option>Movie</option><option>Series</option><option>Anime</option></select></div>
-    <div class="field"><label>Year</label><input id="year" type="number" min="1888" max="2100" placeholder="2026"></div>
-    <div class="field"><label>Genre</label><input id="genre" placeholder="Action"></div>
-    <div class="field"><label>Rating (optional)</label><input id="rating" placeholder="8.2"></div>
-    <div class="field"><label>Poster / Thumbnail image</label><input id="posterFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
-    <div class="field full"><label>Or paste poster image URL</label><input id="posterUrl" type="url" placeholder="https://…"></div>
-    <div class="field full"><label>Description</label><textarea id="description" placeholder="Short description…"></textarea></div>
-    <div class="field full"><label>Authorized watch link (optional)</label><input id="watchUrl" type="url" placeholder="https://…"></div>
-   </div>
-   <p class="hint">Poster upload supports JPG, PNG and WebP up to 5 MB. Uploaded images are stored in your Supabase public poster bucket.</p>
-   <div class="actions"><button class="primary" type="submit" id="saveMovie">Save title</button><button class="btn" type="button" id="resetForm">Clear form</button></div>
-  </form><div class="adminlist" id="adminList"></div>
- </div>
- <div class="status" id="status" role="status">Database is not configured yet. Add your Supabase project URL and anon key in this file to activate shared catalogue and admin sign-in.</div>
+<section class="hero">
+ <div class="eyebrow">A calmer way to discover cinema</div>
+ <h1>Stories deserve<br>the spotlight.</h1>
+ <p>Explore a clean, ad-free catalogue. Discover films, series and anime in a cinematic glass interface. Watch links are provided only for content you own or are authorized to share.</p>
+ <button class="primary" id="explore">Explore catalogue ↗</button><span class="promise">No ads · No premium locks</span>
 </section>
-<footer class="foot">NAFLIX · FREE CINEMA — Discovery catalogue. No advertisements. No paid tiers.</footer>
+<div class="section-head"><div><h2 id="catalogTitle">Explore catalogue</h2><div class="muted" id="count">Browse titles</div></div><button class="glass-btn" id="savedToggle">♡ Watchlist</button></div>
+<div class="tools"><label class="search">⌕ <input id="search" type="search" placeholder="Search titles, genres..." aria-label="Search catalogue"></label></div>
+<div class="chips" id="genres">
+ <button class="chip active" data-genre="All">All genres</button><button class="chip" data-genre="Action">Action</button><button class="chip" data-genre="Adventure">Adventure</button><button class="chip" data-genre="Drama">Drama</button><button class="chip" data-genre="Sci-Fi">Sci-Fi</button><button class="chip" data-genre="Fantasy">Fantasy</button><button class="chip" data-genre="Mystery">Mystery</button>
+</div>
+<section class="grid" id="grid" aria-live="polite"></section>
+<footer class="foot"><b>NAFLIX · FREE CINEMA</b><span>Discovery catalogue · No advertisements · No paid tiers</span></footer>
 </main>
-<div class="modalback" id="modalBack"><div class="modal"><button class="btn" id="closeModal">Close ✕</button><h2 id="detailTitle"></h2><img id="detailPoster" alt="Poster"><p class="muted" id="detailMeta"></p><p id="detailDesc"></p><a class="btn hidden" id="watchLink" target="_blank" rel="noopener">Open authorized watch link ↗</a></div></div>
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal">
+ <div class="modal-top"><div class="eyebrow">Title details</div><button class="close" id="closeModal" aria-label="Close">✕</button></div>
+ <h2 id="modalTitle"></h2><div class="muted" id="modalMeta"></div><p id="modalDesc"></p>
+ <div class="tools"><button class="glass-btn" id="modalSave">♡ Add to watchlist</button><a class="glass-btn" id="watchLink" href="#" target="_blank" rel="noopener" hidden>Open authorized watch link ↗</a></div>
+ <small class="muted">Only add a watch link when you own the content or have permission to share it.</small>
+</div></div>
 <script>
-/* SETUP: replace these two values with your Supabase Project URL and anon/public key. Never put a service_role key here. */
-const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_PUBLIC_KEY";
-const configured=SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
-const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-let titles=[],activeType="All",activeGenre="All",editingPoster=null;
-const $=s=>document.querySelector(s), safeUrl=v=>{try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return""}};
-function say(s){$("#status").textContent=s}
+const titles=[
+ {id:1,title:"The Last Horizon",type:"Movie",year:2025,genre:"Sci-Fi",rating:"8.2",desc:"A small crew follows a mysterious signal beyond the edge of known space.",poster:"linear-gradient(145deg,#152c55,#8e78b8)"},
+ {id:2,title:"Echoes of Winter",type:"Series",year:2024,genre:"Mystery",rating:"8.5",desc:"A quiet mountain town begins to reveal the secrets hidden beneath its snow.",poster:"linear-gradient(145deg,#193b4b,#697eae)"},
+ {id:3,title:"Skybound Legends",type:"Anime",year:2025,genre:"Adventure",rating:"8.7",desc:"Young explorers cross floating worlds in search of a forgotten home.",poster:"linear-gradient(145deg,#245b78,#b477a9)"},
+ {id:4,title:"Midnight Protocol",type:"Movie",year:2023,genre:"Action",rating:"7.9",desc:"A determined investigator races to uncover a city-wide mystery.",poster:"linear-gradient(145deg,#252449,#a24e68)"},
+ {id:5,title:"Beyond the Veil",type:"Anime",year:2024,genre:"Fantasy",rating:"8.4",desc:"An ancient library holds a doorway to worlds shaped by imagination.",poster:"linear-gradient(145deg,#3b285f,#6b9db1)"}
+];
+let tab="All",genre="All",showSaved=false,current=null;
+const $=s=>document.querySelector(s), savedKey="naflix_v4_watchlist";
+const getSaved=()=>{try{return JSON.parse(localStorage.getItem(savedKey)||"[]")}catch{return[]}};
+const setSaved=a=>localStorage.setItem(savedKey,JSON.stringify(a));
 function render(){
- const q=$("#search").value.trim().toLowerCase();
- const rows=titles.filter(t=>(activeType==="All"||t.type===activeType)&&(activeGenre==="All"||String(t.genre||"").toLowerCase()===activeGenre.toLowerCase())&&(!q||[t.title,t.genre,t.type,t.description].join(" ").toLowerCase().includes(q)));
- $("#grid").innerHTML=rows.length?rows.map(t=>`<article class="card" data-id="${t.id}"><div class="poster">${t.poster_url?`<img loading="lazy" src="${esc(t.poster_url)}" alt="${esc(t.title)} poster" onerror="this.remove()">`:""}<span class="fallback">${esc(t.title)}</span></div><div class="meta"><b>${esc(t.title)}</b><small>${t.year||"—"} · ${esc(t.type)} · ${esc(t.genre||"")}${t.rating?" · ★ "+esc(t.rating):""}</small></div></article>`).join(""):`<div class="empty">No titles found yet. Admin can add the first title.</div>`;
- $("#count").textContent=`${rows.length} ${rows.length===1?"title":"titles"}`;
- $("#catalogTitle").textContent=activeType==="All"?"Explore catalogue":activeType+" catalogue";
+ const q=$("#search").value.trim().toLowerCase(), saved=getSaved();
+ const list=titles.filter(t=>(tab==="All"||t.type===tab)&&(genre==="All"||t.genre===genre)&&(!showSaved||saved.includes(t.id))&&(!q||(t.title+" "+t.genre+" "+t.type).toLowerCase().includes(q)));
+ $("#grid").innerHTML=list.length?list.map(t=>`<article class="card" data-id="${t.id}" tabindex="0" aria-label="View ${t.title}"><button class="save ${saved.includes(t.id)?"saved":""}" data-save="${t.id}" aria-label="Toggle watchlist">${saved.includes(t.id)?"♥":"♡"}</button><div class="poster" style="--poster:${t.poster}"><strong>${t.title}</strong></div><div class="meta"><b>${t.title}</b><small>${t.year} · ${t.type} · ${t.genre} · ★ ${t.rating}</small></div></article>`).join(""):`<div class="empty">No titles found. Try another search or filter.</div>`;
+ $("#count").textContent=`${list.length} ${list.length===1?"title":"titles"}${showSaved?" in your watchlist":""}`;
+ $("#catalogTitle").textContent=showSaved?"Your watchlist":tab==="All"?"Explore catalogue":tab+" catalogue";
 }
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function loadTitles(){
- if(!db){render();return}
- const {data,error}=await db.from("titles").select("*").order("created_at",{ascending:false});
- if(error){say("Database error: "+error.message);return}
- titles=data||[];render();if($("#editor").classList.contains("hidden")===false)renderAdmin();
-}
-function renderAdmin(){
- $("#adminList").innerHTML=titles.map(t=>`<div class="adminrow">${t.poster_url?`<img src="${esc(t.poster_url)}" alt="">`:""}<div class="grow"><b>${esc(t.title)}</b><small class="muted">${esc(t.type)} · ${t.year||"—"}</small></div><button class="btn" data-edit="${t.id}">Edit</button><button class="btn danger" data-delete="${t.id}">Delete</button></div>`).join("")||'<p class="muted">No titles added yet.</p>';
-}
-function clearForm(){ $("#movieForm").reset();$("#movieId").value="";editingPoster=null;$("#formTitle").textContent="Add a title";$("#saveMovie").textContent="Save title" }
-async function syncAuth(){
- if(!db)return;
- const {data:{session}}=await db.auth.getSession();
- $("#loginBox").classList.toggle("hidden",!!session);$("#editor").classList.toggle("hidden",!session);
- if(session){$("#signedAs").textContent="Signed in: "+session.user.email;renderAdmin()}
-}
-async function uploadPoster(file){
- if(!file)return editingPoster;
- if(file.size>5*1024*1024)throw new Error("Poster must be 5 MB or smaller.");
- if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Use JPG, PNG or WebP image.");
- const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
- const path=`${crypto.randomUUID()}.${ext}`;
- const {error}=await db.storage.from("posters").upload(path,file,{upsert:false,contentType:file.type});
- if(error)throw error;
- const {data}=db.storage.from("posters").getPublicUrl(path);
- return data.publicUrl;
-}
-$("#login").onclick=async()=>{if(!db)return say("Add Supabase settings first.");const {error}=await db.auth.signInWithPassword({email:$("#email").value,password:$("#password").value});say(error?error.message:"Signed in.");await syncAuth()};
-$("#logout").onclick=async()=>{await db.auth.signOut();clearForm();await syncAuth();say("Signed out.")};
-$("#movieForm").onsubmit=async e=>{
- e.preventDefault();if(!db)return;
- const button=$("#saveMovie");button.disabled=true;say("Saving title…");
- try{
-  let poster=await uploadPoster($("#posterFile").files[0]);
-  if(!poster)poster=safeUrl($("#posterUrl").value)||editingPoster;
-  const payload={title:$("#title").value.trim(),type:$("#type").value,year:Number($("#year").value)||null,genre:$("#genre").value.trim(),rating:$("#rating").value.trim(),poster_url:poster,description:$("#description").value.trim(),watch_url:safeUrl($("#watchUrl").value)||null};
-  const id=$("#movieId").value;
-  const result=id?await db.from("titles").update(payload).eq("id",id).select():await db.from("titles").insert(payload).select();
-  if(result.error)throw result.error;
-  clearForm();await loadTitles();say("Saved. All visitors will see the updated catalogue.");
- }catch(err){say("Could not save: "+err.message)}finally{button.disabled=false}
-};
-$("#resetForm").onclick=clearForm;
-$("#adminList").onclick=async e=>{
- const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
- if(edit){const t=titles.find(x=>String(x.id)===edit.dataset.edit);if(!t)return;$("#movieId").value=t.id;$("#title").value=t.title;$("#type").value=t.type;$("#year").value=t.year||"";$("#genre").value=t.genre||"";$("#rating").value=t.rating||"";$("#posterUrl").value=t.poster_url||"";$("#description").value=t.description||"";$("#watchUrl").value=t.watch_url||"";editingPoster=t.poster_url||null;$("#formTitle").textContent="Edit title";$("#saveMovie").textContent="Update title";$("#movieForm").scrollIntoView({behavior:"smooth"});return}
- if(del&&confirm("Delete this catalogue entry?")){const {error}=await db.from("titles").delete().eq("id",del.dataset.delete);if(error)say(error.message);else{await loadTitles();say("Title deleted for all visitors.")}}
-};
-$("#grid").onclick=e=>{const card=e.target.closest("[data-id]");if(!card)return;const t=titles.find(x=>String(x.id)===card.dataset.id);if(!t)return;$("#detailTitle").textContent=t.title;$("#detailPoster").src=t.poster_url||"";$("#detailPoster").classList.toggle("hidden",!t.poster_url);$("#detailMeta").textContent=[t.year,t.type,t.genre,t.rating&&"★ "+t.rating].filter(Boolean).join(" · ");$("#detailDesc").textContent=t.description||"";const w=safeUrl(t.watch_url);$("#watchLink").classList.toggle("hidden",!w);if(w)$("#watchLink").href=w;$("#modalBack").classList.add("show")};
-$("#closeModal").onclick=()=>$("#modalBack").classList.remove("show");$("#modalBack").onclick=e=>{if(e.target===$("#modalBack"))$("#modalBack").classList.remove("show")};
-$("#search").oninput=render;
-document.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{activeType=b.dataset.type;document.querySelectorAll("[data-type]").forEach(x=>x.classList.toggle("active",x===b));render()});
-document.querySelectorAll("[data-genre]").forEach(b=>b.onclick=()=>{activeGenre=b.dataset.genre;document.querySelectorAll("[data-genre]").forEach(x=>x.classList.toggle("active",x===b));render()});
-$("#adminJump").onclick=()=>$("#admin").scrollIntoView({behavior:"smooth"});
-(async()=>{if(!db){say("Setup required: create a free Supabase project, run supabase-setup.sql, then add your Project URL and anon key in this file.");return}await loadTitles();await syncAuth();db.channel("public-titles").on("postgres_changes",{event:"*",schema:"public",table:"titles"},loadTitles).subscribe();db.auth.onAuthStateChange(()=>syncAuth())})();
+function toggleSave(id){let a=getSaved();a=a.includes(id)?a.filter(x=>x!==id):[...a,id];setSaved(a);render();if(current===id)$("#modalSave").textContent=a.includes(id)?"♥ Saved to watchlist":"♡ Add to watchlist"}
+function openDetails(id){const t=titles.find(x=>x.id===id);if(!t)return;current=id;$("#modalTitle").textContent=t.title;$("#modalMeta").textContent=`${t.year} · ${t.type} · ${t.genre} · ★ ${t.rating}`;$("#modalDesc").textContent=t.desc;$("#modalSave").textContent=getSaved().includes(id)?"♥ Saved to watchlist":"♡ Add to watchlist";$("#watchLink").hidden=true;$("#modalBack").classList.add("show")}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;showSaved=false;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));render()}));
+document.querySelectorAll("[data-genre]").forEach(b=>b.addEventListener("click",()=>{genre=b.dataset.genre;document.querySelectorAll("[data-genre]").forEach(x=>x.classList.toggle("active",x===b));render()}));
+$("#search").addEventListener("input",render);
+$("#grid").addEventListener("click",e=>{const s=e.target.closest("[data-save]");if(s){e.stopPropagation();toggleSave(Number(s.dataset.save));return}const c=e.target.closest("[data-id]");if(c)openDetails(Number(c.dataset.id))});
+$("#grid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-id]"))openDetails(Number(e.target.dataset.id))});
+$("#savedToggle").addEventListener("click",()=>{showSaved=!showSaved;tab="All";document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="All"));render()});
+$("#savedJump").addEventListener("click",()=>{$("#savedToggle").click();document.querySelector("#catalogTitle").scrollIntoView({behavior:"smooth"})});
+$("#explore").addEventListener("click",()=>document.querySelector("#catalogTitle").scrollIntoView({behavior:"smooth"}));
+$("#closeModal").addEventListener("click",()=>$("#modalBack").classList.remove("show"));
+$("#modalBack").addEventListener("click",e=>{if(e.target===$("#modalBack"))$("#modalBack").classList.remove("show")});
+$("#modalSave").addEventListener("click",()=>{if(current!==null)toggleSave(current)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#modalBack").classList.remove("show")});
+render();
 </script>
 </body></html>
